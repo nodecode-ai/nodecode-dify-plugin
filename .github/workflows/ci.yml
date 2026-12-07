@@ -18,7 +18,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
       - name: Check no em dashes or secrets in package files
         run: |
           python3 - <<'PY'
