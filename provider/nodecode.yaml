@@ -1,0 +1,79 @@
+provider: nodecode
+label:
+  en_US: Nodecode
+  zh_Hans: Nodecode
+description:
+  en_US: First-party model provider for Nodecode Cyber v1 with native reasoning streams, prompt-cache metering, retry resilience, and per-request cost guardrails.
+  zh_Hans: Nodecode Cyber v1 第一方模型提供方，支持原生推理流、提示缓存计费、重试容错与单次费用上限保护。
+icon_small:
+  en_US: nodecode.svg
+icon_large:
+  en_US: nodecode.svg
+background: "#F3F6F8"
+help:
+  title:
+    en_US: Get your API key from Nodecode
+    zh_Hans: 从 Nodecode 获取 API Key
+  url:
+    en_US: https://nodecode.ai/docs/cyber
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+        zh_Hans: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Nodecode API key (sk-nc-...)
+        zh_Hans: 输入你的 Nodecode API Key (sk-nc-...)
+    - variable: default_prompt_cache_key
+      label:
+        en_US: Default Prompt Cache Key
+        zh_Hans: 默认提示缓存键 (prompt_cache_key)
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional key to pin KV prefix cache across agent turns
+        zh_Hans: 可选，用于在多轮代理调用间保持前缀缓存命中
+    - variable: max_cost_per_request_usd
+      label:
+        en_US: Max Input Cost per Request (USD)
+        zh_Hans: 单次请求最大输入费用上限 (USD)
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional pre-flight budget guardrail, e.g. 0.25
+        zh_Hans: 可选的请求前预算上限，例如 0.25
+    - variable: request_timeout
+      label:
+        en_US: Request Timeout (seconds)
+        zh_Hans: 请求超时时间（秒）
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional, 10-600 seconds (default 180)
+        zh_Hans: 可选，10-600 秒（默认 180）
+    - variable: max_retries
+      label:
+        en_US: Max Retries on 429/5xx
+        zh_Hans: 429/5xx 最大重试次数
+      type: text-input
+      required: false
+      placeholder:
+        en_US: Optional, 0-5 retries (default 2)
+        zh_Hans: 可选，0-5 次（默认 2）
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/nodecode.py
+    model_sources:
+      - models/llm/llm.py

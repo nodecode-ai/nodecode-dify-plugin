@@ -1,0 +1,86 @@
+model: nodecode-cyber-v1
+label:
+  en_US: Cyber v1 (nodecode-cyber-v1)
+  zh_Hans: Cyber v1 (nodecode-cyber-v1)
+model_type: llm
+deprecated: false
+features:
+  - vision
+  - agent-thought
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 1048576
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+    type: float
+    default: 0.7
+    min: 0.0
+    max: 2.0
+    help:
+      en_US: Controls output randomness. Lower values are more deterministic.
+      zh_Hans: 控制输出的随机性，数值越低结果越确定。
+  - name: top_p
+    use_template: top_p
+    type: float
+    default: 1.0
+    min: 0.01
+    max: 1.0
+    help:
+      en_US: Nucleus sampling probability threshold.
+      zh_Hans: 核采样概率阈值。
+  - name: max_tokens
+    use_template: max_tokens
+    type: int
+    default: 4096
+    min: 1
+    max: 131072
+    help:
+      en_US: Maximum completion budget (includes reasoning tokens). Give Cyber v1 at least a few hundred tokens so reasoning does not exhaust the budget before the answer.
+      zh_Hans: 最大输出 token 上限（包含思考内容）。建议至少设置数百 token，避免推理耗尽预算导致无最终回答。
+  - name: reasoning_effort
+    label:
+      en_US: Reasoning Effort
+      zh_Hans: 推理强度
+    type: string
+    default: high
+    required: false
+    options:
+      - low
+      - medium
+      - high
+    help:
+      en_US: Controls reasoning depth for Cyber v1 (low, medium, or high).
+      zh_Hans: 控制 Cyber v1 的推理深度（low、medium 或 high）。
+  - name: include_thinking
+    label:
+      en_US: Include Reasoning in Output
+      zh_Hans: 输出中包含思考过程
+    type: boolean
+    default: true
+    required: false
+    help:
+      en_US: Streams Cyber v1 reasoning inside <think> tags when enabled. Disable for strict JSON or parser nodes that expect only the final answer.
+      zh_Hans: 开启后将 Cyber v1 的推理过程以 <think> 标签流式输出；在严格 JSON 或下游解析节点中可关闭。
+  - name: prompt_cache_key
+    label:
+      en_US: Prompt Cache Key
+      zh_Hans: 提示缓存键
+    type: string
+    required: false
+    help:
+      en_US: Optional per-node override for KV prefix cache affinity across repeated agent calls.
+      zh_Hans: 可选的节点级前缀缓存键，用于覆盖提供方默认缓存键。
+  - name: response_format
+    use_template: response_format
+    options:
+      - text
+      - json_object
+pricing:
+  input: "0.33"
+  output: "1.32"
+  unit: "0.000001"
+  currency: USD
