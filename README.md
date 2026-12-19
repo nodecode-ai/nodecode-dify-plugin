@@ -1,6 +1,6 @@
 # Nodecode Model Provider for Dify
 
-First-party Dify model provider plugin for **[Nodecode Cyber v1](https://nodecode.ai/cyber)** (`nodecode-cyber-v1`), Foresight Labs' abliterated, uncensored DeepSeek V4.1 Flash 1017 API with a 1,048,576-token context window, native vision, multi-tool calling, and [memory-only zero data retention (ZDR)](https://nodecode.ai/zero-data-retention).
+First-party Dify model provider plugin for **[Nodecode Cyber v1](https://nodecode.ai/cyber)** (`nodecode-cyber-v1`), Foresight Labs' abliterated, uncensored DeepSeek V4.1 Flash 1214 API with a 1,048,576-token context window, native vision, multi-tool calling, and [memory-only zero data retention (ZDR)](https://nodecode.ai/zero-data-retention).
 
 - **Source repository:** <https://github.com/nodecode-ai/nodecode-dify-plugin>
 - **Model card:** <https://nodecode.ai/cyber>
