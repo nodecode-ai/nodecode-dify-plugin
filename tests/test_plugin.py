@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import pathlib
+import re
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
@@ -332,3 +334,24 @@ def test_format_non_stream_content_edge_cases():
     assert format_non_stream_content("hi", "", include_thinking=True) == "hi"
     assert format_non_stream_content("", "thought", include_thinking=True) == "<think>\nthought\n</think>"
     assert format_non_stream_content("hi", "thought", include_thinking=False) == "hi"
+
+
+CYBER_V1_CHECKPOINT = "1214"
+
+
+def test_public_text_names_the_checkpoint_cyber_v1_serves():
+    """The Marketplace shows README.md as the plugin's introduction, so every
+    DeepSeek V4.1 Flash checkpoint the shipped text names must be the one
+    Cyber v1 serves (the API quickstart at nodecode.ai/docs/cyber)."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    named: dict[str, list[str]] = {}
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root)
+        if not path.is_file() or rel.parts[0] in {".git", "tests"}:
+            continue
+        if path.suffix not in {".md", ".yaml", ".yml", ".py", ".txt"}:
+            continue
+        for match in re.finditer(r"Flash (\d{4})", path.read_text(encoding="utf-8")):
+            named.setdefault(match.group(1), []).append(str(rel))
+    assert set(named) == {CYBER_V1_CHECKPOINT}, named
+    assert "README.md" in named[CYBER_V1_CHECKPOINT]
